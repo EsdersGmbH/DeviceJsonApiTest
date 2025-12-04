@@ -1,0 +1,138 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DeviceJsonApiTest.MainPage"
+             Shell.BackgroundColor="#2B0B98"
+             Shell.ForegroundColor="White">
+
+    <Shell.TitleView>
+        <Label x:Name="TitleLabel" TextColor="White"/>
+    </Shell.TitleView>
+    
+    <ScrollView HorizontalOptions="Fill" VerticalOptions="Fill">
+        
+        <Grid HorizontalOptions="Fill" VerticalOptions="Fill">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto" />
+                <RowDefinition Height="auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- NGP -->
+            <StackLayout Grid.Row="0" Grid.Column="0" Margin="10" Orientation="Vertical">
+                
+                <Label Text="NGP" HorizontalOptions="Center" FontSize="Large"></Label>
+                <Border Padding="20" Stroke="White" StrokeShape="RoundRectangle 5" HorizontalOptions="Fill" VerticalOptions="Fill">
+
+                    <StackLayout Orientation="Vertical">
+                        <Border Padding="0" Stroke="White" StrokeShape="RoundRectangle 5" HorizontalOptions="Fill" VerticalOptions="Fill">
+                            <!-- get_ngp_meas_list -->
+                            <StackLayout Orientation="Vertical" Margin="10">
+                                <Button 
+                                    WidthRequest="200" HeightRequest="50"
+                                    Text="get_ngp_meas_list" Command="{Binding GetNgpMeasListCommand}">
+                                </Button>
+                            </StackLayout>
+                        </Border>
+                        
+                        <!-- read_ngp_json -->
+                        <Border Padding="0" Stroke="White" StrokeShape="RoundRectangle 5" HorizontalOptions="Fill" VerticalOptions="Fill" Margin="0, 20, 0, 0">
+                            <StackLayout Orientation="Vertical" Margin="10">
+                                <Label Text="{Binding NgpOptionsInfo}" Margin="5"></Label>
+                                <Entry Text="{Binding ReadNgpMeasInput, Mode=TwoWay}" Placeholder="" BackgroundColor="White" TextColor="Black" ReturnType="Done" ClearButtonVisibility="Never" HorizontalOptions="Fill" HorizontalTextAlignment="Start" Margin="5"/>
+
+                                <Button 
+                                    WidthRequest="200" HeightRequest="50" Margin="5"
+                                    Text="read_ngp_json" Command="{Binding ReadNgpMeasCommand}">
+                                </Button>
+                            </StackLayout>
+                        </Border>
+                    </StackLayout>
+                </Border>
+            </StackLayout>
+
+            
+            <!-- AGP -->
+            <StackLayout Grid.Row="1" Grid.Column="0" Margin="10" Orientation="Vertical">
+                
+                <Label Text="AGP" HorizontalOptions="Center" FontSize="Large"></Label>
+
+                <!-- read_json_number -->
+                <Border  Margin="10" Padding="20" Stroke="White" StrokeShape="RoundRectangle 5" HorizontalOptions="Fill" VerticalOptions="Fill">
+
+                    <StackLayout Orientation="Vertical" Margin="10">
+                        <Label Text="{Binding AgpOptionsInfo}" Margin="5"></Label>
+                        <Entry Text="{Binding ReadAgpMeasInput, Mode=TwoWay}" Placeholder="" BackgroundColor="White" TextColor="Black" ReturnType="Done" ClearButtonVisibility="Never" HorizontalOptions="Fill" HorizontalTextAlignment="Start" Margin="5"/>
+
+                        <Button WidthRequest="200" HeightRequest="50" Margin="5"
+                                Text="read_json_number" Command="{Binding ReadAgpMeasCommand}">
+                        </Button>
+                      
+                    </StackLayout>
+                </Border>
+            </StackLayout>
+
+
+            <!-- Result -->
+            <StackLayout Grid.Row="2" Grid.Column="0" Margin="10" Orientation="Vertical">
+
+                <Label Text="Result" HorizontalOptions="Center" FontSize="Large"></Label>
+                <Border  Margin="10" Padding="20" Stroke="White" StrokeShape="RoundRectangle 5" HorizontalOptions="Fill" VerticalOptions="Fill">
+                    
+                    <Grid HorizontalOptions="Fill" VerticalOptions="Fill">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="auto" />
+                            <RowDefinition Height="450" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Grid Grid.Row="0" Grid.Column="0" HorizontalOptions="Fill" VerticalOptions="Fill">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Result Code -->
+                            <StackLayout Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalOptions="Start" VerticalOptions="Center">
+                                <Label Text="Result Code: " Margin="5"></Label>
+                                <Label Text="{Binding DeviceJsonResultCode}" Margin="5"></Label>
+                            </StackLayout>
+
+                            <!-- JSON Format -->
+                            <StackLayout Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal"  HorizontalOptions="Start" VerticalOptions="Center">
+                                <Label Text="JSON Format: " Margin="5"></Label>
+                                <Label Text="{Binding DeviceJsonFormatValid}" Margin="5"></Label>
+                            </StackLayout>
+
+                            <!-- Sign Count -->
+                            <StackLayout Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalOptions="Start" VerticalOptions="Center">
+                                <Label Text="Sign Count: " Margin="5"></Label>
+                                <Label Text="{Binding DeviceJsonSignCount}" Margin="5"></Label>
+                            </StackLayout>
+                            
+                            <Button Grid.Row="0" Grid.Column="2" Grid.RowSpan="3" Text="Clear" Command="{Binding ClearCommand}" HorizontalOptions="End" VerticalOptions="Center" Margin="5"></Button>
+                         </Grid>
+
+                        <!-- JSON Result -->
+                        <ScrollView Grid.Row="1" Grid.Column="0" HorizontalOptions="Fill" VerticalOptions="Fill">
+                            <Editor Text="{Binding DeviceJsonString, Mode=TwoWay}" FontSize="Body" HorizontalOptions="Fill" VerticalOptions="Fill" VerticalTextAlignment="Start" HorizontalTextAlignment="Start" BackgroundColor="{Binding EditorBackgroundcolor}" HeightRequest="500" TextColor="Black" AutoSize="Disabled" IsReadOnly="true"/>
+                        </ScrollView>
+                    </Grid>
+
+                </Border>
+            </StackLayout>
+
+        </Grid>
+    </ScrollView>
+
+</ContentPage>
