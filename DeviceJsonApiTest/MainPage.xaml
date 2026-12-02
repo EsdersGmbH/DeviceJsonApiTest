@@ -125,7 +125,7 @@
 
                         <!-- JSON Result -->
                         <ScrollView Grid.Row="1" Grid.Column="0" HorizontalOptions="Fill" VerticalOptions="Fill">
-                            <Editor Text="{Binding DeviceJsonString, Mode=TwoWay}" FontSize="Body" HorizontalOptions="Fill" VerticalOptions="Fill" VerticalTextAlignment="Start" HorizontalTextAlignment="Start" BackgroundColor="{Binding EditorBackgroundcolor}" HeightRequest="500" TextColor="Black" AutoSize="Disabled" IsReadOnly="true"/>
+                            <Editor Text="{Binding DeviceJsonString, Mode=TwoWay}" FontSize="Body" HorizontalOptions="Fill" VerticalOptions="Fill" VerticalTextAlignment="Start" HorizontalTextAlignment="Start" BackgroundColor="{Binding EditorBackgroundcolor}" HeightRequest="500" TextColor="Black" AutoSize="Disabled" IsReadOnly="false"/>
                         </ScrollView>
                     </Grid>
 
